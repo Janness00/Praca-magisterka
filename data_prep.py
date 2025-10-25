@@ -30,6 +30,7 @@ def seperate_data_based_on_variables(df: pd.DataFrame, column: str) -> dict[str,
     return df_dict
 
 def join_dataframes_on_index(df_dict: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Join multiple DataFrames on their index."""
     combine_columns = []
     for key in df_dict:
         df_temp = df_dict[key][['observation_value']].copy()

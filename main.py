@@ -1,7 +1,8 @@
-import pandas as pd
-import numpy as np
+import keras
 import matplotlib.pyplot as plt
+from datetime import datetime
 from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
 from data_prep import (
     calculate_power_column,
     load_data, 
@@ -9,7 +10,6 @@ from data_prep import (
     join_dataframes_on_index
 )
 from model import get_ffnn_model
-from sklearn.model_selection import train_test_split
 
 FEATURE_NAMES = [
     'eastward_wind_speed',
@@ -44,13 +44,17 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 model = get_ffnn_model(X_train)
 
+logdir="logs/fit/" + datetime.now().strftime("%Y%m%d-%H%M%S")
+tensorboard_callback = keras.callbacks.TensorBoard(log_dir=logdir)
+
 history = model.fit(
     X_train,
     y_train,
-    epochs=100,
+    epochs=50,
     batch_size=32,
     validation_data=(X_test, y_test),
-    verbose=1
+    verbose=1,
+    callbacks=[tensorboard_callback]
 )
 
 y_pred = model.predict(X_test)
