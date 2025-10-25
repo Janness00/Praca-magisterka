@@ -1,0 +1,48 @@
+Etapy pracy:
+
+I. Przegląd literatury:
+
+- Analiza istniejących badań dotyczących prognozowania mocy zmiennych elektrowni wiatrowej oraz wpływu niepewności pogodowych.
+
+- Przegląd metod modelowania, takich jak sieci neuronowe i algorytmy klastrowania danych.
+
+II. Zbieranie danych:
+
+- Gromadzenie historycznych danych, w tym meteorologicznych oraz określających charakterystki elektrowni wiatrowej w formie tzw. „ensemble” (scenariusze pogodowe) dla wybranej lokalizacji elektrowni wiatrowej.
+
+- Zebranie danych dotyczących historycznej produkcji mocy i ważniejsze zmienne elektrowni wiatrowej.
+
+III. Modelowanie zależności:
+
+- Opracowanie modelu predykcji charakterystki elektrowni wiatrowej z wykorzystaniem regresyjnej sieci neuronowej FFNN (Feed-Forward Neural Network).
+
+- Zastosowanie algorytmu SOM (Self-Organizing Map) do grupowania danych pogodowych w klastry o podobnych cechach, co pozwoli na stworzenie dedykowanych modeli FFNN dla każdego klastra.
+
+IV. Symulacja i analiza niepewności:
+
+- Iteracyjne zasilanie modelu FFNN różnymi elementami zespołu scenariuszy pogodowych, wykorzystując metodę bootstrap.
+
+- Analiza wyników dla każdego elementu scenariusza i ocena niepewności przy pomocy miar statystycznych (odchylenie standardowe, histogramy, estymacja gęstości jądrowej (Kernel Density Estimation), przedziały ufności(Confidence Interval), itp.).
+
+V. Ocena operacyjna:
+
+- Oszacowanie wpływu niepewności pogodowych na wrażliwość i stabilność pracy elektrowni oraz potencjalne koszty operacyjne.
+
+- Zbadanie znaczenia dokładnych predykcji dla integracji energii odnawialnej z siecią energetyczną.
+
+VI. Wnioski i rekomendacje: 
+
+- Sformułowanie wniosków dotyczących wpływu niepewności pogodowych na predykcję mocy i wybrane ważniejsze zmienne elektrowni wiatrowej.
+
+- Propozycja dalszych kierunków badań i rozwoju metod prognozowania.
+
+Zadania:
+
+    Zgromadzenie danych meteorologicznych w formie scenariuszy ensemble oraz danych produkcji mocy i zmienne stanu dla wybranej elektrowni wiatrowej.
+    Przeprowadzenie analizy statystycznej danych pogodowych w celu identyfikacji kluczowych parametrów wpływających na mocy i wybranych zmiennych elektrowni.
+    Opracowanie modelu predykcji mocy i wybranych zmiennych elektrowni wiatrowej z wykorzystaniem sieci neuronowych FFNN.
+    Zastosowanie algorytmu SOM do klasyfikacji danych pogodowych na klastry o podobnych cechach.
+    Stworzenie dedykowanych modeli FFNN dla każdego klastra w celu poprawy dokładności predykcji.
+    Implementacja metody bootstrap w celu analizy niepewności wynikających z różnych scenariuszy pogodowych.
+    Analiza wyników z zastosowaniem zaawansowanych miar statystycznych, takich jak odchylenie standardowe, histogramy, KDE i CI.
+    Opracowanie końcowego opracowania zawierającego wnioski oraz propozycje usprawnień metod predykcji.
