@@ -3,3 +3,7 @@ pandas
 tensorflow
 scikit-learn
 matplotlib
+keras
+datetime 
+minisom 
+seaborn 

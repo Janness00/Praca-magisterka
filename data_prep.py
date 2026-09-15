@@ -42,11 +42,9 @@ def create_windowed_dataset(data, window_size):
     """Creates input (X) and output (y) pairs from time series data."""
     X, y = [], []
     for i in range(len(data) - window_size):
-        # The 'window' of past data (our features)
         window = data[i:(i + window_size), :]
-        X.append(window.flatten()) # Flatten (N, 5) into (N*5,)
-        
-        # The target: the next time step's data (all 5 features)
+        X.append(window.flatten()) 
+
         target = data[i + window_size, :]
         y.append(target)
         
@@ -55,20 +53,20 @@ def create_windowed_dataset(data, window_size):
 def calculate_power_column(df: pd.DataFrame, turbine: TurbineSpecs) -> pd.DataFrame:
     """Calculate power output and add as a new column to the DataFrame."""
     df['air_density'] = calculate_simple_air_density(
-        df['pressure'].values,
-        df['air_temperature'].values
+        101325,  # Standard atmospheric pressure in Pa
+        (df['temperature_2m'].values + 459.67) * (5/9)  # Convert °F to K
     )
 
     df['calculated_power'] = calculate_power_output(
-        df['air_density'].values,
-        df['wind_speed'].values,
+        1.225,  # Standard air density at sea level in kg/m^3
+        df['windspeed_100m'].values,
         turbine
     )
 
-    df['calculated_power_MW'] = df['calculated_power'] / 1e6
+    df['calculated_power_MW'] = (df['calculated_power'] / 1e6) * 11
 
-    df.loc[df['wind_speed'] < turbine.CUT_IN_SPEED_MS, 'calculated_power_MW'] = 0
-    df.loc[df['wind_speed'] > turbine.CUT_OUT_SPEED_MS, 'calculated_power_MW'] = 0
-    df.loc[df['calculated_power_MW'] > turbine.RATED_POWER_MW, 'calculated_power_MW'] = turbine.RATED_POWER_MW
+    # df.loc[df['windspeed_100m'] < turbine.CUT_IN_SPEED_MS, 'calculated_power_MW'] = 0
+    # df.loc[df['windspeed_100m'] > turbine.CUT_OUT_SPEED_MS, 'calculated_power_MW'] = 0
+    # df.loc[df['calculated_power_MW'] > turbine.RATED_POWER_MW, 'calculated_power_MW'] = turbine.RATED_POWER_MW
 
     return df
